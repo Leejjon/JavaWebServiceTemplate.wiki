@@ -4,34 +4,35 @@
 The main/src/main/webapp/WEB-INF/web.xml file specifies the location of the log4j.xml config file. By default this is `file:/C:/log4j.xml`. Change it to wherever you like. Here is an example of a valid log4j.xml:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE log4j:configuration SYSTEM "http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/xml/doc-files/log4j.dtd">
+<!DOCTYPE log4j:configuration SYSTEM
+        "http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/xml/doc-files/log4j.dtd">
 <log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/"
-           debug="false">
-  <appender name="console" class="org.apache.log4j.ConsoleAppender">
-    <param name="Target" value="System.out" />
-    <layout class="org.apache.log4j.PatternLayout">
-      <param name="ConversionPattern" value="%d{ABSOLUTE} %-5p %C{1} -> %M:%L %x - %m%n" />
-    </layout>
-  </appender>
+                     debug="false">
+    <appender name="console" class="org.apache.log4j.ConsoleAppender">
+        <param name="Target" value="System.out"/>
+        <layout class="org.apache.log4j.PatternLayout">
+            <param name="ConversionPattern" value="%d{ABSOLUTE} %-5p %C{1} -> %M:%L %x - %m%n"/>
+        </layout>
+    </appender>
 
-  <appender name="file" class="org.apache.log4j.DailyRollingFileAppender">
-		<param name="File" value="C:\\JavaWebServiceTemplate.log" />
-		<param name="datePattern" value="yyyy-MM-dd" />
-		<layout class="org.apache.log4j.PatternLayout">
-			<param name="ConversionPattern" value="%d{DATE} %-5p %C{1} -> %M:%L %x - %m%n" />
-		</layout>
-  </appender>
+    <appender name="file" class="org.apache.log4j.DailyRollingFileAppender">
+        <param name="File" value="C:\\JavaWebServiceTemplate.log"/>
+        <param name="datePattern" value="yyyy-MM-dd"/>
+        <layout class="org.apache.log4j.PatternLayout">
+            <param name="ConversionPattern" value="%d{DATE} %-5p %C{1} -> %M:%L %x - %m%n"/>
+        </layout>
+    </appender>
 
-  <logger name="org.apache.commons.httpclient.auth.AuthChallengeProcessor">
-    <level value="WARN" />
-  </logger>
-  <logger name="net.leejjon.javawebservice">
-    <level value="DEBUG" />
-  </logger>
-  <root>
-    <priority value="INFO" />
-    <appender-ref ref="console" />
-  </root>
+    <logger name="org.apache.commons.httpclient.auth.AuthChallengeProcessor">
+        <level value="WARN"/>
+    </logger>
+    <logger name="net.leejjon.javawebservice">
+        <level value="DEBUG"/>
+    </logger>
+    <root>
+        <priority value="INFO"/>
+        <appender-ref ref="console"/>
+    </root>
 </log4j:configuration>
 ```
 
