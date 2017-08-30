@@ -1,4 +1,7 @@
 # FAQ
+## How to build the project?
+Use maven 3.3.9. Go to the root and execute `mvn clean install`. The build will fail because the api-server generates a maven project that has to be build with maven too (also just `mvn clean install`) and installed into the local repository before the main module can be build. Yes this sucks and I will try to fix this.
+
 ## How to configure Log4j.xml?
 
 The main/src/main/webapp/WEB-INF/web.xml file specifies the location of the log4j.xml config file. By default this is `file:/C:/log4j.xml`. Change it to wherever you like. Here is an example of a valid log4j.xml:
